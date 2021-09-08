@@ -1,0 +1,44 @@
+# API parameter
+- nonce value
+  - In CN firmware
+    - Ingredients of nonce value
+      - type
+        - 0(fixed value)
+      - deviceId
+        - '00:e0:4c:37:d4:ad'(fixed(?) value)
+      - timestamp
+        - timestamp value
+      - random
+        - random 4 digits
+    - How to create nonce value
+      - Concatenate ingredients in format like "[type]_[deviceId]_[timestamp]_[random]"
+  - In EU firmware
+    - Ingredients of nonce value
+      - type
+        - 0(fixed value)
+      - timestamp
+        - timestamp value
+      - random
+        - random 4 digits
+    - How to create nonce value
+      - Concatenate ingredients in format like "[type]__[timestamp]_[random]"
+
+# How to request API
+- login API(Get stok value, GET)
+  - In CN firmware
+    - http://miwifi.com/cgi-bin/luci/api/xqsystem/login?username=admin&logtype=2&nonce=[created nonce]&password=[encrypted password]&init=1&privacy=1
+  - In EU firmware
+    - http://192.168.31.1/cgi-bin/luci/api/xqsystem/login?username=admin&logtype=2&nonce=[created nonce]&password=[encrypted password]&init=1&privacy=0
+- set_wan_new API(Setting DHCP, GET -> POST)
+  - In CN firmware(GET)
+    - http://miwifi.com/cgi-bin/luci/;stok=[stok]/api/xqnetwork/set_wan_new?wanType=dhcp&autoset=0
+  - In EU firmware(POST)
+    - url : http://192.168.31.1/cgi-bin/luci/;stok=[stok]/api/xqnetwork/set_wan_new
+    - data : { 'wanType': 'dhcp', 'autoset': '0' }
+- set_router_normal API(Setting default settings, POST)
+  - In CN firmware
+    - url : http://miwifi.com/cgi-bin/luci/;stok=[stok]/api/misystem/set_router_normal
+    - data : { 'name': [name you want to set], 'locale': '家', 'ssid': [SSID you want to set], 'password': [password you want to set(no re-use)], 'encryption': 'mixed-psk', 'nonce': [created nonce], 'newPwd': [password you want to set(no re-use)], 'oldPwd': [encrypted old password(default is "admin")], 'txpwr': '1' }
+  - In EU firmware
+    - url : http://192.168.31.1/cgi-bin/luci/;stok=[stok]/api/misystem/set_router_normal
+    - data : { 'name': [name you want to set], 'locale': '家', 'ssid': [SSID you want to set], 'password': [password you want to set(no re-use)], 'encryption': 'mixed-psk', 'nonce': [created nonce], 'newPwd': [password you want to set(no re-use)], 'oldPwd': [encrypted old password(default is "admin")], 'txpwr': '1', 'routerPwd': [password you want to set(no re-use)] }
