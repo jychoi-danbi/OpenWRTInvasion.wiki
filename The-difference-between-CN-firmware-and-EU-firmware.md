@@ -11,7 +11,7 @@
       - random
         - random 4 digits
     - How to create nonce value
-      - Concatenate ingredients in format like "[type]_[deviceId]_[timestamp]_[random]"
+      - Concatenate ingredients in format like "[type]\_[deviceId]\_[timestamp]_[random]"
   - In EU firmware
     - Ingredients of nonce value
       - type
