@@ -1,4 +1,4 @@
-> **This Wiki page is written based of "Xiaomi router 4A Gigabit version"**
+> **This Wiki page is written based of "Xiaomi router 4A Gigabit Chinese version, if your router is EU version, then use danbi_mir4ag_invasion_EU branch"**
 
 # How to install & update Danbi firmware
 - If you are using Docker
