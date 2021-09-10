@@ -19,7 +19,7 @@
       - timestamp
         - timestamp value
       - random
-        - random 4 digits
+        - random 3~4 digits(?)
     - How to create nonce value
       - Concatenate ingredients in format like "[type]__[timestamp]_[random]"
 
